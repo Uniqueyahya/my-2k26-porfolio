@@ -2,7 +2,7 @@
 
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, CheckCircle, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle, MessageCircle, ExternalLink } from 'lucide-react';
 import { projects } from '@/data/projects';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import styles from './page.module.css';
@@ -10,7 +10,9 @@ import styles from './page.module.css';
 export default function CaseStudyPage() {
     useScrollReveal();
     const { slug } = useParams();
-    const project = projects.find((p) => p.slug === slug);
+    const project = projects.find(
+        (p) => p.slug === slug || (p.aliases && p.aliases.includes(slug))
+    );
 
     if (!project) {
         return (
@@ -99,17 +101,31 @@ export default function CaseStudyPage() {
                             <a href="/#contact" className="btn btn-primary">
                                 Start a Project <ArrowRight size={18} />
                             </a>
-                            {project.link && (
-                                <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                                    Visit Live Website <ArrowRight size={18} style={{ transform: 'rotate(-45deg)' }} />
+                            {project.playStoreLink ? (
+                                <a
+                                    href={project.playStoreLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn btn-secondary"
+                                >
+                                    View on Google Play <ExternalLink size={18} />
                                 </a>
-                            )}
-                            {project.gameLinks && project.gameLinks.map((game) => (
-                                <a key={game.name} href={game.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                                    Play {game.name} <ArrowRight size={18} style={{ transform: 'rotate(-45deg)' }} />
+                            ) : project.link ? (
+                                <a
+                                    href={project.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn btn-secondary"
+                                >
+                                    Visit Live Platform <ExternalLink size={18} />
                                 </a>
-                            ))}
-                            <a href="https://wa.me/2348000000000" target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
+                            ) : null}
+                            <a
+                                href="https://wa.me/2349027349119"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn btn-whatsapp"
+                            >
                                 <MessageCircle size={18} /> WhatsApp
                             </a>
                         </div>

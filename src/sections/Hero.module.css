@@ -97,9 +97,10 @@
 }
 
 .headline {
-    margin-bottom: 32px;
-    line-height: 1.12;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.85rem, 3.6vw, 3rem);
+    margin-bottom: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
 }
 
 .subtext {
@@ -164,6 +165,10 @@
 @media (max-width: 768px) {
     .hero {
         padding: 160px 0 80px;
+    }
+
+    .headline {
+        font-size: clamp(1.65rem, 5.5vw, 2.15rem);
     }
 
     .badge {

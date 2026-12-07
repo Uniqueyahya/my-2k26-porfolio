@@ -1,27 +1,14 @@
 import './globals.css';
+import { Inter } from 'next/font/google';
 import { ThemeProvider } from '@/context/ThemeContext';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppFAB from '@/components/WhatsAppFAB';
-import { Inter, Syne, Geist } from 'next/font/google';
 
 const inter = Inter({
-  variable: '--font-secondary',
   subsets: ['latin'],
   display: 'swap',
-});
-
-const syne = Syne({
-  variable: '--font-display',
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  display: 'swap',
-});
-
-const geist = Geist({
-  variable: '--font-primary',
-  subsets: ['latin'],
-  display: 'swap',
+  variable: '--font-inter',
 });
 
 export const metadata = {
@@ -38,9 +25,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${syne.variable} ${geist.variable}`} data-theme="dark" suppressHydrationWarning>
-      <head />
-      <body>
+    <html lang="en" data-theme="dark" className={inter.variable} suppressHydrationWarning>
+      <body className={inter.className}>
         <ThemeProvider>
           <Navbar />
           <main>{children}</main>

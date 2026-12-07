@@ -13,11 +13,6 @@ export default function Hero() {
             <div className={styles.gridOverlay} />
 
             <div className={`container ${styles.content}`}>
-                <div className={styles.badge}>
-                    <span className={styles.badgeDot} />
-                    Available for new projects
-                </div>
-
                 <h1 className={styles.headline}>
                     I Build Web & Mobile Apps{' '}
                     <br />
